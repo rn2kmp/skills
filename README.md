@@ -7,10 +7,8 @@ Agent Skills for migrating a React Native app to Kotlin Multiplatform and Compos
 From the React Native project you want to work on, install for Claude Code and Codex with the [Skills CLI](https://github.com/vercel-labs/skills):
 
 ```sh
-npx skills add rn2kmp/skills --skill react-native-to-kmp -a claude-code -a codex -y
+npx skills add rn2kmp/skills
 ```
-
-Keep only the `-a` option for the agent you use. Add `-g` for a user-wide install. To preview the catalog, run `npx skills add rn2kmp/skills --list`.
 
 In Claude Code, use `/react-native-to-kmp`. In Codex, invoke `$react-native-to-kmp`. Try a request like:
 
