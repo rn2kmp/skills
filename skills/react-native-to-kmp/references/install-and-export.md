@@ -6,6 +6,10 @@
 - Find the KMP module with `commonMain`, an Android target using `com.android.kotlin.multiplatform.library`, and the iOS targets the app builds. The module needs Compose Multiplatform and the Kotlin Compose compiler for screens. Use the existing Kotlin, Compose, Gradle and Android configuration when it is compatible.
 - Locate the React Native app root and its lockfile. The generated package must be inside that app so TypeScript, Metro and native autolinking can resolve it. The examples below assume sibling `kmp/` and `react-native/` projects with a `kmp/shared/` module. Adapt paths, task names and package manager to the actual project.
 
+### Research replacements
+
+Check for an equivalent in the project first, then consult Kotlin, Compose and platform APIs and search maintained KMP libraries. Verify the required behaviors and target support against the project's source or documentation. Compare Kotlin and Compose compatibility, maintenance, dependencies and integration cost before choosing a library or implementing your own equivalent. For example, consider Calf when a screen needs platform-adaptive controls. [KMP library catalog](https://klibs.io/) · [RN2KMP ecosystem guide](https://rn2kmp.dev/ecosystem/) · [Calf controls](https://mohamedrejeb.github.io/Calf/ui/)
+
 ## 2. Apply the Gradle plugin
 
 If `dev.rn2kmp` is already configured, keep its version unless changing it is part of the task. For a new installation, run this from the skill directory to print the plugin declaration for the latest release published on Maven Central:
