@@ -62,6 +62,8 @@ Replace the sample group and namespace. Align the SDK levels and targets with th
 
 ### Compose component
 
+For a full screen migration, keep the full UI subtree in Compose, including shared controls, menus, and sheets owned by the screen. Check for an existing Kotlin equivalent first. Port shared React Native controls into the app’s Compose component library or shared UI package so subsequent screens can import them. Keep screen-specific UI local to the screen. The host can still own the route, navigator chrome, rollout, and any services outside the screen’s UI.
+
 Add a public composable under the KMP module’s `src/commonMain/kotlin`. This example illustrates the API for a detail route. Use the migrated screen and its actual behavior in the app.
 
 ```kotlin
@@ -161,7 +163,14 @@ Merge this into the existing plugin list and keep the other options. Apply the c
 
 Use the app’s established commands. For Expo projects with the standard scripts, run `npm run android` or `npm run ios`. For Community CLI projects without equivalent scripts, use `npx react-native run-android` or `npx react-native run-ios`. The iOS build needs macOS and Xcode. Use the project’s package manager and its existing device or CI setup.
 
-Check that the generated TypeScript exports the component with the expected props, then verify the route on each available platform. Open it from the previous screen, go back, and reopen it. Test any existing deep links and both flag values where relevant. Check the baseline cases from the original screen and record native build and runtime results separately.
+Check that the generated TypeScript exports the component with the expected props.
+
+### Verify screen parity
+
+- **Compare the code.** Read the original route, child components, styles, state and handlers. Inventory the visible elements, states, user actions, navigation, and side effects that belong to the screen. Match every element inside the screen to its Compose implementation. Match navigation and other host-owned behavior to the host code that still owns it. Check secondary actions, menus and sheets, loading, empty and error states, retries, and accessibility behavior where present.
+- **Compare the rendered screens.** Capture the original and migrated screen in matching states with the same device or emulator, viewport, fixture data, theme, locale and text scale. Inspect the screenshots side by side or overlay them to find visual differences. Match layout, spacing, typography, colors, icons, and the states of interactive elements. Capture and compare each target platform against its own React Native baseline.
+- **Exercise both implementations.** Open the screen from its normal entry point, execute its actions, go back and reopen it. Check deep links and both rollout flag values where relevant. Compare the results and side effects against the inventory. Use screenshots or recordings alongside the runtime checks where the UI demonstrates the behavior.
+- **Fix and recheck.** Treat a successful build as build evidence. For a full screen migration, resolve visual mismatches and missing features unless the user requests the difference. Report what you compared and any remaining differences or unverified platforms or states. If you cannot run or capture either implementation, record visual parity as unverified. Record build and runtime results separately.
 
 | Symptom | Check |
 | --- | --- |
