@@ -67,6 +67,8 @@ Replace the sample group and namespace. Align the SDK levels and targets with th
 
 ### Compose component
 
+Choose controls against the original design and behavior. Preserve a custom Compose header or control when it matches the reference. Consider an adaptive control such as Calf where the reference follows the platform. Evaluate the choice per control.
+
 For a full screen migration, keep the full UI subtree in Compose, including shared controls, menus, and sheets owned by the screen. Check for an existing Kotlin equivalent first. Port shared React Native controls into the app’s Compose component library or shared UI package so subsequent screens can import them. Keep screen-specific UI local to the screen. The host can still own the route, navigator chrome, rollout, and any services outside the screen’s UI.
 
 Add a public composable under the KMP module’s `src/commonMain/kotlin`. This example illustrates the API for a detail route. Use the migrated screen and its actual behavior in the app.
@@ -172,6 +174,8 @@ Check that the generated TypeScript exports the component with the expected prop
 
 ### Verify screen parity
 
+Before changing the screen, capture the original on each target using representative data and states. If a target is unavailable, record the missing baseline and capture it from the original build when the target is available. List screen-owned UI separately from adjacent routes and services owned by the host. A Compose action can still open an existing host flow. A fallback helps with rollout, and the feature inventory still defines what the migration must cover.
+
 - **Compare the code.** Read the original route, child components, styles, state and handlers. Inventory the visible elements, states, user actions, navigation, and side effects that belong to the screen. Match every element inside the screen to its Compose implementation. Match navigation and other host-owned behavior to the host code that still owns it. Check secondary actions, menus and sheets, loading, empty and error states, retries, and accessibility behavior where present.
 - **Compare the rendered screens.** Capture the original and migrated screen in matching states with the same device or emulator, viewport, fixture data, theme, locale and text scale. Inspect the screenshots side by side or overlay them to find visual differences. Match layout, spacing, typography, colors, icons, and the states of interactive elements. Capture and compare each target platform against its own React Native baseline.
 - **Exercise both implementations.** Open the screen from its normal entry point, execute its actions, go back and reopen it. Check deep links and both rollout flag values where relevant. Compare the results and side effects against the inventory. Use screenshots or recordings alongside the runtime checks where the UI demonstrates the behavior.
@@ -182,6 +186,7 @@ Check that the generated TypeScript exports the component with the expected prop
 | Plugin or Kotlin dependency cannot be resolved | Check `mavenCentral()` in both Gradle repository scopes and compare the pinned plugin version with the Central metadata. |
 | Local package, pod or JS import cannot be found | Generate before installing. Check that the generated package is inside the app, that `file:` points to that directory, and that the import uses its generated package name. |
 | Kotlin compilation fails when building Expo Android | Verify the Android host builds with a Kotlin version compatible with the KMP module. With Expo prebuild, check `expo-build-properties` and its `android.kotlinVersion` before changing the project’s toolchain. |
+| Expo finds the bridge pod, but CocoaPods cannot resolve the local Kotlin pod with pnpm `link:` | Verify both pod declarations and the local Kotlin podspec. If Expo cannot discover that pod, add its local path via `expo-build-properties` → `ios.extraPods` in a Prebuild app. Regenerate the Kotlin framework placeholder and rerun the iOS build. [Troubleshooting example](https://rn2kmp.dev/docs/troubleshooting/#expo-finds-the-bridge-pod-but-not-the-kotlin-pod) |
 | Native component is missing at runtime | Rebuild and reinstall the dev client after adding the native package. Verify that native autolinking found it. |
 | Compose works on the initial screen but fails when opening a route | Check that the route mounts the expected generated component and test the transition on the failing platform. On Android, capture the first native exception and record the plugin version. |
 
