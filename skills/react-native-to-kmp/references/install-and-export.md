@@ -4,6 +4,7 @@
 
 - The React Native app must use the New Architecture. RN2KMP documents React Native 0.82 or later. Expo needs a development build with the generated native code.
 - Find the KMP module with `commonMain`, an Android target using `com.android.kotlin.multiplatform.library`, and the iOS targets the app builds. The module needs Compose Multiplatform and the Kotlin Compose compiler for screens. Use the existing Kotlin, Compose, Gradle and Android configuration when it is compatible.
+- Identify the app’s shipped platforms, native entry points and build commands. For iOS and Android apps, check the RN2KMP integration on both from the start, including iOS framework linking and Android package resolution. Check that the exported component is available in both hosts.
 - Locate the React Native app root and its lockfile. The generated package must be inside that app so TypeScript, Metro and native autolinking can resolve it. The examples below assume sibling `kmp/` and `react-native/` projects with a `kmp/shared/` module. Adapt paths, task names and package manager to the actual project.
 
 ### Research replacements
@@ -165,7 +166,7 @@ Merge this into the existing plugin list and keep the other options. Apply the c
 
 ### Run the native app
 
-Use the app’s established commands. For Expo projects with the standard scripts, run `npm run android` or `npm run ios`. For Community CLI projects without equivalent scripts, use `npx react-native run-android` or `npx react-native run-ios`. The iOS build needs macOS and Xcode. Use the project’s package manager and its existing device or CI setup.
+Use the app’s established commands. For Expo projects with the standard scripts, run `npm run android` or `npm run ios`. For Community CLI projects without equivalent scripts, use `npx react-native run-android` or `npx react-native run-ios`. The iOS build needs macOS and Xcode. Use the project’s package manager and existing test setup. Start on the device the user names, then continue on the other target using an available device, simulator or emulator. If a target is blocked, finish the checks you can run and report the specific blocker and the missing evidence.
 
 Check that the generated TypeScript exports the component with the expected props.
 
@@ -174,7 +175,7 @@ Check that the generated TypeScript exports the component with the expected prop
 - **Compare the code.** Read the original route, child components, styles, state and handlers. Inventory the visible elements, states, user actions, navigation, and side effects that belong to the screen. Match every element inside the screen to its Compose implementation. Match navigation and other host-owned behavior to the host code that still owns it. Check secondary actions, menus and sheets, loading, empty and error states, retries, and accessibility behavior where present.
 - **Compare the rendered screens.** Capture the original and migrated screen in matching states with the same device or emulator, viewport, fixture data, theme, locale and text scale. Inspect the screenshots side by side or overlay them to find visual differences. Match layout, spacing, typography, colors, icons, and the states of interactive elements. Capture and compare each target platform against its own React Native baseline.
 - **Exercise both implementations.** Open the screen from its normal entry point, execute its actions, go back and reopen it. Check deep links and both rollout flag values where relevant. Compare the results and side effects against the inventory. Use screenshots or recordings alongside the runtime checks where the UI demonstrates the behavior.
-- **Fix and recheck.** Treat a successful build as build evidence. For a full screen migration, resolve visual mismatches and missing features unless the user requests the difference. Report what you compared and any remaining differences or unverified platforms or states. If you cannot run or capture either implementation, record visual parity as unverified. Record build and runtime results separately.
+- **Fix and recheck.** Treat a successful build as build evidence. For a full screen migration, resolve visual mismatches and missing features unless the user requests the difference. Report what you compared and any remaining differences or unverified platforms or states. If you cannot run or capture either implementation, record visual parity as unverified. Record build, runtime and visual parity separately for each platform. Keep a required platform open until its checks pass.
 
 | Symptom | Check |
 | --- | --- |
