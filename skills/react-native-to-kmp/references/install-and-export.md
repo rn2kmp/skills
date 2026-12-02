@@ -25,7 +25,9 @@ rn2kmp {
 }
 ```
 
-`packageDirectory` is relative to the KMP module. The JS import uses `packageName`, which can differ from the directory name. Keep the existing name and directory when the app already consumes the generated package.
+First check whether the app already consumes a generated RN2KMP package. Reuse its name and directory, and add the new exports to its existing Kotlin module. For a first integration, choose an app-wide name such as `react-native-kmp` or `react-native-bluesky-kmp` and a matching directory in the app’s local package layout, for example `packages/react-native-kmp`. Name both for the app or the shared Kotlin integration. Keep screen and feature names in the individual Kotlin exports so later slices can use the same package and imports.
+
+`packageDirectory` is relative to the KMP module. The JS import uses `packageName`. Point the app’s local dependency at the generated directory.
 
 ### If the app has no KMP module yet
 
