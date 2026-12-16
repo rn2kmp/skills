@@ -110,7 +110,7 @@ const label = formatOrderLabel('42'); // "Order 42"
 
 For async logic, use the same annotation on a `suspend` function. For example, `@ReactNativeFunction suspend fun fetchOrderStatus(orderId: String): String` can delegate to the existing Kotlin repository. React Native imports `fetchOrderStatus` from the generated package and calls `await fetchOrderStatus('42')` in an async handler. The generated return type is `Promise<string>`.
 
-Keep the existing live state owner unless the task also moves state. For less common parameter shapes, consult the [compiler annotation reference](https://github.com/rn2kmp/compiler#annotations).
+Keep the existing live state owner unless the task also moves state. For an explicit state migration, follow [export StateFlow and manage the ViewModel handle](stateflow.md) with RN2KMP 0.2.0 or later. For less common parameter shapes, consult the [compiler annotation reference](https://github.com/rn2kmp/compiler#annotations).
 
 ## 4. Generate, install and wire the route
 
@@ -170,7 +170,7 @@ Merge this into the existing plugin list and keep the other options. Apply the c
 
 Use the app’s established commands. For Expo projects with the standard scripts, run `npm run android` or `npm run ios`. For Community CLI projects without equivalent scripts, use `npx react-native run-android` or `npx react-native run-ios`. The iOS build needs macOS and Xcode. Use the project’s package manager and existing test setup. Start on the device the user names, then continue on the other target using an available device, simulator or emulator. If a target is blocked, finish the checks you can run and report the specific blocker and the missing evidence.
 
-Check that the generated TypeScript exports the component with the expected props.
+Check that the generated TypeScript exposes the expected function, props or StateFlow hook for the slice you moved.
 
 ### Verify screen parity
 
@@ -190,4 +190,4 @@ Before changing the screen, capture the original on each target using representa
 | Native component is missing at runtime | Rebuild and reinstall the dev client after adding the native package. Verify that native autolinking found it. |
 | Compose works on the initial screen but fails when opening a route | Check that the route mounts the expected generated component and test the transition on the failing platform. On Android, capture the first native exception and record the plugin version. |
 
-See the [installation demo](https://github.com/rn2kmp/demo) for a minimal repository and the [Pokédex demo](https://github.com/rn2kmp/demo-pokedex) for independent screen and HTTP client switches.
+See the [installation demo](https://github.com/rn2kmp/demo) for a minimal repository and the [Pokédex demo](https://github.com/rn2kmp/demo-pokedex) for separate UI, state and HTTP options on the list and detail.
